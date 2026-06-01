@@ -1,0 +1,16 @@
+{
+  "name": "phone-mac-relay",
+  "version": "1.0.0",
+  "description": "Free WebSocket relay that forwards audio clips and status text from a phone to a specific Mac.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

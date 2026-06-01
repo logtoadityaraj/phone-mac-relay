@@ -1,0 +1,31 @@
+# Fly.io config for the phone -> Mac relay.
+# Change `app` to a name you like, then run `fly launch --no-deploy` once and
+# `fly deploy`. Your relay URL becomes wss://<app>.fly.dev
+app = "phone-mac-bridge"
+primary_region = "iad"   # pick a region near you: iad, lax, sjc, lhr, fra, sin...
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"     # scale to zero when idle (stays in free tier)
+  auto_start_machines = true      # wake on first connection
+  min_machines_running = 0
+
+  [http_service.http_options]
+    # Keep idle WebSocket connections alive through Fly's proxy.
+    idle_timeout = 120
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+  cpus = 1

@@ -1,0 +1,13 @@
+# Render.com Blueprint — free, no credit card.
+# Lets you deploy by clicking: Render Dashboard -> New -> Blueprint -> pick this repo -> Apply.
+services:
+  - type: web
+    name: phone-mac-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
